@@ -977,22 +977,16 @@
 					</itemlayout>
 					<content>
 						<item>
-							<label>$LOCALIZE[342]</label>
-							<onclick condition="Library.HasContent(movies) + Skin.HasSetting(home_no_categories_widget) + !System.GetBool(myvideos.flatten)">ActivateWindow(Videos,videodb://movies/,return)</onclick>
-							<onclick condition="Library.HasContent(movies) + Skin.HasSetting(home_no_categories_widget) + System.GetBool(myvideos.flatten)">ActivateWindow(Videos,videodb://movies/titles/,return)</onclick>
-							<onclick condition="Library.HasContent(movies) + !Skin.HasSetting(home_no_categories_widget)">ActivateWindow(Videos,videodb://movies/titles/,return)</onclick>
-							<onclick condition="!Library.HasContent(movies)">ActivateWindow(Videos,sources://video/,return)</onclick>
+							<label>Films</label>
+							<onclick>ActivateWindow(Videos,plugin://plugin.video.fenlight/?mode=navigator.main&amp;menu_type=movie,return)</onclick>
 							<property name="menu_id">$NUMBER[5000]</property>
 							<thumb>special://skin/media/icons/sidemenu/movies.png</thumb>
 							<property name="id">movies</property>
 							<visible>!Skin.HasSetting(HomeMenuNoMovieButton)</visible>
 						</item>
 						<item>
-							<label>$LOCALIZE[20343]</label>
-							<onclick condition="Library.HasContent(tvshows) + Skin.HasSetting(home_no_categories_widget) + !System.GetBool(myvideos.flatten)">ActivateWindow(Videos,videodb://tvshows/,return)</onclick>
-							<onclick condition="Library.HasContent(tvshows) + Skin.HasSetting(home_no_categories_widget) + System.GetBool(myvideos.flatten)">ActivateWindow(Videos,videodb://tvshows/titles/,return)</onclick>
-							<onclick condition="Library.HasContent(tvshows) + !Skin.HasSetting(home_no_categories_widget)">ActivateWindow(Videos,videodb://tvshows/titles/,return)</onclick>
-							<onclick condition="!Library.HasContent(tvshows)">ActivateWindow(Videos,sources://video/,return)</onclick>
+							<label>Séries</label>
+							<onclick>ActivateWindow(Videos,plugin://plugin.video.fenlight/?mode=navigator.main&amp;menu_type=tvshow,return)</onclick>
 							<property name="menu_id">$NUMBER[6000]</property>
 							<thumb>special://skin/media/icons/sidemenu/tv.png</thumb>
 							<property name="id">tvshows</property>
@@ -1089,49 +1083,70 @@
 						</item>
 					</content>
 				</control>
-				<!-- Bottom Sidebar Icons - Power/Settings/Search -->
-				<control type="group" id="700">
-					<left>0</left>
-					<bottom>20</bottom>
-					<width>90</width>
-					<height>130</height>
+				<!-- Bottom Sidebar Icons - Exact same style as menu icons -->
+				<control type="fixedlist" id="700">
+					<left>10</left>
+					<bottom>30</bottom>
+					<width>70</width>
+					<height>210</height>
+					<orientation>vertical</orientation>
+					<focusposition>1</focusposition>
 					<onup>9000</onup>
 					<ondown>9000</ondown>
 					<onright>2000</onright>
-					<!-- Power Button -->
-					<control type="button" id="804">
-						<left>25</left>
-						<top>0</top>
-						<width>40</width>
-						<height>40</height>
-						<onclick>ActivateWindow(shutdownmenu)</onclick>
-						<texturefocus colordiffuse="FF14B8A6">icons/power.png</texturefocus>
-						<texturenofocus colordiffuse="80FFFFFF">icons/power.png</texturenofocus>
-						<ondown>802</ondown>
-					</control>
-					<!-- Settings Button -->
-					<control type="button" id="802">
-						<left>25</left>
-						<top>45</top>
-						<width>40</width>
-						<height>40</height>
-						<onclick>ActivateWindow(settings)</onclick>
-						<texturefocus colordiffuse="FF14B8A6">icons/settings.png</texturefocus>
-						<texturenofocus colordiffuse="80FFFFFF">icons/settings.png</texturenofocus>
-						<onup>804</onup>
-						<ondown>801</ondown>
-					</control>
-					<!-- Search Button -->
-					<control type="button" id="801">
-						<left>25</left>
-						<top>90</top>
-						<width>40</width>
-						<height>40</height>
-						<onclick>ActivateWindow(1107)</onclick>
-						<texturefocus colordiffuse="FF14B8A6">icons/search.png</texturefocus>
-						<texturenofocus colordiffuse="80FFFFFF">icons/search.png</texturenofocus>
-						<onup>802</onup>
-					</control>
+					<scrolltime tween="cubic" easing="out">400</scrolltime>
+					<!-- Focused Item: Icon with glow -->
+					<focusedlayout height="70">
+						<control type="group">
+							<!-- Focus glow background -->
+							<control type="image">
+								<left>0</left>
+								<top>5</top>
+								<width>60</width>
+								<height>60</height>
+								<texture colordiffuse="FF14B8A6" border="10">buttons/button-focus.png</texture>
+								<animation effect="fade" start="0" end="100" time="200">Focus</animation>
+								<animation effect="fade" start="100" end="0" time="150">UnFocus</animation>
+							</control>
+							<!-- Icon -->
+							<control type="image">
+								<left>10</left>
+								<top>15</top>
+								<width>40</width>
+								<height>40</height>
+								<texture>$INFO[ListItem.Art(thumb)]</texture>
+								<animation effect="zoom" start="100" end="110" time="200" center="auto">Focus</animation>
+								<animation effect="zoom" start="110" end="100" time="150" center="auto">UnFocus</animation>
+							</control>
+						</control>
+					</focusedlayout>
+					<!-- Normal Item: Icon only, dimmed -->
+					<itemlayout height="70">
+						<control type="image">
+							<left>10</left>
+							<top>15</top>
+							<width>40</width>
+							<height>40</height>
+							<texture colordiffuse="80FFFFFF">$INFO[ListItem.Art(thumb)]</texture>
+						</control>
+					</itemlayout>
+					<content>
+						<item>
+							<label>Recherche</label>
+							<onclick>ActivateWindow(1107)</onclick>
+							<thumb>special://skin/media/icons/sidemenu/search.png</thumb>
+						</item>
+						<item>
+							<label>Paramètres</label>
+							<onclick>ActivateWindow(settings)</onclick>
+							<thumb>special://skin/media/icons/sidemenu/settings.png</thumb>
+						</item>
+						<item>
+							<label>Éteindre</label>
+							<onclick>ActivateWindow(shutdownmenu)</onclick>
+							<thumb>special://skin/media/icons/sidemenu/power.png</thumb>
+						</item>
+					</content>
 				</control>
 			</control>
 			<include>BottomBar</include>
@@ -1185,28 +1200,28 @@
 				<control type="group">
 					<right>40</right>
 					<top>20</top>
-					<width>300</width>
+					<width>400</width>
 					<height>140</height>
 					<!-- Time -->
 					<control type="label">
 						<align>right</align>
 						<top>0</top>
-						<width>300</width>
+						<width>400</width>
 						<height>55</height>
 						<font>font_clock</font>
 						<textcolor>white</textcolor>
 						<shadowcolor>80000000</shadowcolor>
 						<label>$INFO[System.Time(hh:mm)]</label>
 					</control>
-					<!-- Date - 40px lower -->
+					<!-- Date - short format without year -->
 					<control type="label">
 						<align>right</align>
 						<top>100</top>
-						<width>300</width>
+						<width>400</width>
 						<height>30</height>
 						<font>font13</font>
 						<textcolor>AAFFFFFF</textcolor>
-						<label>$INFO[System.Date]</label>
+						<label>$INFO[System.Date(DDD DD MMM)]</label>
 					</control>
 				</control>
 			</control>
