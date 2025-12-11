@@ -1,0 +1,225 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- FleetZen Netflix-style Carousel View -->
+<includes>
+	<!-- Netflix Poster Item Layout -->
+	<include name="NetflixPosterLayout">
+		<param name="focused">false</param>
+		<definition>
+			<!-- Shadow Background -->
+			<control type="image">
+				<left>-8</left>
+				<top>-8</top>
+				<width>236</width>
+				<height>360</height>
+				<texture>dialogs/dialog-bg-nobo.png</texture>
+				<bordertexture border="16" infill="false">overlays/shadow.png</bordertexture>
+				<bordersize>16</bordersize>
+			</control>
+			<!-- Focus Border -->
+			<control type="image">
+				<left>-4</left>
+				<top>-4</top>
+				<width>228</width>
+				<height>348</height>
+				<texture colordiffuse="button_focus">colors/white.png</texture>
+				<bordersize>4</bordersize>
+				<visible>$PARAM[focused]</visible>
+				<include condition="$PARAM[focused]">Animation_FocusTextureFade</include>
+			</control>
+			<!-- Poster Image -->
+			<control type="image">
+				<left>0</left>
+				<top>0</top>
+				<width>220</width>
+				<height>330</height>
+				<texture fallback="DefaultVideo.png" background="true">$VAR[NetflixThumbVar]</texture>
+				<aspectratio scalediffuse="false">scale</aspectratio>
+			</control>
+			<!-- Watched Overlay -->
+			<control type="image">
+				<left>170</left>
+				<top>10</top>
+				<width>40</width>
+				<height>40</height>
+				<texture>overlays/watched.png</texture>
+				<visible>ListItem.IsResumable | ListItem.Played</visible>
+			</control>
+			<!-- Progress Bar for Resume -->
+			<control type="group">
+				<visible>ListItem.IsResumable</visible>
+				<control type="image">
+					<left>0</left>
+					<top>320</top>
+					<width>220</width>
+					<height>10</height>
+					<texture colordiffuse="30FFFFFF">colors/white.png</texture>
+				</control>
+				<control type="progress">
+					<left>0</left>
+					<top>320</top>
+					<width>220</width>
+					<height>10</height>
+					<colordiffuse>button_focus</colordiffuse>
+					<info>ListItem.PercentPlayed</info>
+				</control>
+			</control>
+			<!-- Title on Focus -->
+			<control type="group">
+				<visible>$PARAM[focused]</visible>
+				<animation effect="fade" start="0" end="100" time="200">Visible</animation>
+				<control type="image">
+					<left>0</left>
+					<top>248</top>
+					<width>220</width>
+					<height>82</height>
+					<texture>overlays/gradient-bottom.png</texture>
+				</control>
+				<control type="label">
+					<left>10</left>
+					<top>290</top>
+					<width>200</width>
+					<height>35</height>
+					<font>font12</font>
+					<textcolor>white</textcolor>
+					<shadowcolor>text_shadow</shadowcolor>
+					<label>$INFO[ListItem.Label]</label>
+				</control>
+			</control>
+		</definition>
+	</include>
+
+	<!-- Netflix Landscape Banner Layout -->
+	<include name="NetflixBannerLayout">
+		<param name="focused">false</param>
+		<definition>
+			<!-- Shadow Background -->
+			<control type="image">
+				<left>-8</left>
+				<top>-8</top>
+				<width>376</width>
+				<height>228</height>
+				<texture>dialogs/dialog-bg-nobo.png</texture>
+				<bordertexture border="16" infill="false">overlays/shadow.png</bordertexture>
+				<bordersize>16</bordersize>
+			</control>
+			<!-- Focus Border -->
+			<control type="image">
+				<left>-4</left>
+				<top>-4</top>
+				<width>368</width>
+				<height>220</height>
+				<texture colordiffuse="button_focus">colors/white.png</texture>
+				<bordersize>4</bordersize>
+				<visible>$PARAM[focused]</visible>
+				<include condition="$PARAM[focused]">Animation_FocusTextureFade</include>
+			</control>
+			<!-- Banner Image -->
+			<control type="image">
+				<left>0</left>
+				<top>0</top>
+				<width>360</width>
+				<height>202</height>
+				<texture fallback="DefaultVideo.png" background="true">$VAR[NetflixFanartVar]</texture>
+				<aspectratio scalediffuse="false">scale</aspectratio>
+			</control>
+			<!-- Title Overlay on Focus -->
+			<control type="group">
+				<visible>$PARAM[focused]</visible>
+				<animation effect="fade" start="0" end="100" time="200">Visible</animation>
+				<control type="image">
+					<left>0</left>
+					<top>122</top>
+					<width>360</width>
+					<height>80</height>
+					<texture>overlays/gradient-bottom.png</texture>
+				</control>
+				<control type="label">
+					<left>10</left>
+					<top>165</top>
+					<width>340</width>
+					<height>35</height>
+					<font>font25_title</font>
+					<textcolor>white</textcolor>
+					<shadowcolor>text_shadow</shadowcolor>
+					<label>$INFO[ListItem.Label]</label>
+				</control>
+			</control>
+		</definition>
+	</include>
+
+	<!-- Main Netflix Carousel View -->
+	<include name="View_56_NetflixCarousel">
+		<param name="id">56</param>
+		<definition>
+			<!-- Description Panel -->
+			<control type="group">
+				<include>Visible_Left</include>
+				<control type="textbox">
+					<left>60</left>
+					<top>120</top>
+					<width>400</width>
+					<height>200</height>
+					<font>font13</font>
+					<textcolor>grey</textcolor>
+					<shadowcolor>text_shadow</shadowcolor>
+					<label>$INFO[Container(56).ListItem.Plot]</label>
+					<visible>Container(56).HasFocus</visible>
+				</control>
+				<control type="label">
+					<left>60</left>
+					<top>330</top>
+					<width>400</width>
+					<height>30</height>
+					<font>font12</font>
+					<textcolor>grey</textcolor>
+					<label>$INFO[Container(56).ListItem.Year]$INFO[Container(56).ListItem.Duration, · , min]$INFO[Container(56).ListItem.Rating, · ,/10]</label>
+					<visible>Container(56).HasFocus</visible>
+				</control>
+			</control>
+
+			<!-- Carousel Panel -->
+			<control type="panel" id="56">
+				<left>480</left>
+				<top>200</top>
+				<right>0</right>
+				<height>400</height>
+				<orientation>horizontal</orientation>
+				<onleft>9000</onleft>
+				<onup>9000</onup>
+				<scrolltime tween="cubic" easing="out">350</scrolltime>
+				<preloaditems>3</preloaditems>
+				<include>CommonViewInfo</include>
+
+				<!-- Item Layout (unfocused) -->
+				<itemlayout width="250" height="380">
+					<control type="group">
+						<left>15</left>
+						<top>25</top>
+						<include content="NetflixPosterLayout">
+							<param name="focused" value="false" />
+						</include>
+					</control>
+				</itemlayout>
+
+				<!-- Focused Layout (scaled up) -->
+				<focusedlayout width="250" height="380">
+					<control type="group">
+						<depth>DepthContentPopout</depth>
+						<left>15</left>
+						<top>25</top>
+						<!-- Scale animation -->
+						<animation type="Focus">
+							<effect type="zoom" start="100" end="110" time="200" tween="cubic" easing="out" center="110,165" />
+						</animation>
+						<animation type="Unfocus">
+							<effect type="zoom" start="110" end="100" time="180" tween="cubic" easing="out" center="110,165" />
+						</animation>
+						<include content="NetflixPosterLayout">
+							<param name="focused" value="true" />
+						</include>
+					</control>
+				</focusedlayout>
+			</control>
+		</definition>
+	</include>
+</includes>

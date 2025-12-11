@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- FleetZen Teal Variant -->
+<colors>
+	<color name="primary_background">FF0f766e</color>
+	<color name="secondary_background">3314B8A6</color>
+	<color name="dialog_tint">FF115e59</color>
+	<color name="button_focus">FF14B8A6</color>
+	<color name="button_alt_focus">8014B8A6</color>
+	<color name="selected">FF5EEAD4</color>
+</colors>

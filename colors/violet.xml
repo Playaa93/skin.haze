@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- FleetZen Violet Variant -->
+<colors>
+	<color name="primary_background">FF694873</color>
+	<color name="secondary_background">33694873</color>
+	<color name="dialog_tint">FF4A3352</color>
+	<color name="button_focus">FF694873</color>
+	<color name="button_alt_focus">80694873</color>
+	<color name="selected">FF8B6B96</color>
+</colors>

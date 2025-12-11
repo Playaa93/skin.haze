@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- FleetZen Theme - Teal & Violet Palette -->
+<colors>
+	<color name="primary_background">FF0f766e</color>
+	<color name="secondary_background">3314B8A6</color>
+	<color name="dialog_tint">FF115e59</color>
+	<color name="background">FF0F1114</color>
+	<color name="bg_image">FF909090</color>
+	<color name="bg_overlay">30FFFFFF</color>
+	<color name="black">FF171717</color>
+	<color name="white">FFF8FAFC</color>
+	<color name="grey">FF8B92A0</color>
+	<color name="blue">FF14B8A6</color>
+	<color name="red">FFEF4444</color>
+	<color name="button_focus">FF14B8A6</color>
+	<color name="button_alt_focus">8014B8A6</color>
+	<color name="text_shadow">22000000</color>
+	<color name="border_alpha">60FFFFFF</color>
+	<color name="disabled">40FFFFFF</color>
+	<color name="selected">FF5EEAD4</color>
+	<color name="invalid">FFEF4444</color>
+</colors>
